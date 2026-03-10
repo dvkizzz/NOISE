@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKI❤️</title>
+    <!-- Importamos fuentes bonitas de Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #8071c0 0%, #c09db5 99%, #9380ba 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- CORAZONES DE FONDO ANIMADOS --- */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            animation: float 6s linear infinite;
+            z-index: 0;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #33282c;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- CONTADOR DE TIEMPO --- */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .time-box {
+            background: #fff0f5;
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d6336c;
+        }
+
+        .time-box small {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* --- TEXTO DE LA CARTA --- */
+        .message {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* --- BOTÓN INTERACTIVO --- */
+        .btn-love {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+        }
+
+        .btn-love:active {
+            transform: scale(0.95);
+        }
+
+        /* --- MENSAJE OCULTO --- */
+        #hidden-message {
+            display: none;
+            margin-top: 20px;
+            color: #d6336c;
+            font-weight: bold;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Contenedor de la tarjeta -->
+    <div class="card">
+        <h1>PRESENTA UNA AMIGA</h1>
+        <p class="subtitle">SI NO LLORARE DIAS</p>
+
+        <!-- Contador de tiempo (Días juntos) -->
+        <div class="timer-container">
+            <div class="time-box"><span id="days">0</span><small>Días</small></div>
+            <div class="time-box"><span id="hours">0</span><small>Horas</small></div>
+            <div class="time-box"><span id="minutes">0</span><small>Min</small></div>
+            <div class="time-box"><span id="seconds">0</span><small>Seg</small></div>
+        </div>
+
+        <div class="message">
+            "YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        </div>
+
+        <button class="btn-love" onclick="mostrarMensaje()">Presiona aquí</button>
+
+        <div id="hidden-message">
+            ¡YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA¡
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN: CAMBIA ESTA FECHA ---
+        // Formato: "Año-Mes-Día" (Ejemplo: 14 de Febrero de 2023)
+        const fechaInicio = new Date("2023-02-14T00:00:00").getTime();
+
+        // --- LÓGICA DEL CONTADOR ---
+        const intervalo = setInterval(function () {
+            const ahora = new Date().getTime();
+            const distancia = ahora - fechaInicio;
+
+            // Cálculos de tiempo
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            // Mostrar resultados
+            document.getElementById("days").innerText = dias;
+            document.getElementById("hours").innerText = horas;
+            document.getElementById("minutes").innerText = minutos;
+            document.getElementById("seconds").innerText = segundos;
+
+        }, 1000);
+
+        // --- LÓGICA DEL BOTÓN ---
+        function mostrarMensaje() {
+            const btn = document.querySelector('.btn-love');
+            const mensaje = document.getElementById('hidden-message');
+
+            // Cambiar texto del botón
+            btn.innerText = "¡NO SEAS MALA!";
+            btn.style.backgroundColor = "#2ed573"; // Cambia a verde
+
+            // Mostrar mensaje oculto
+            mensaje.style.display = "block";
+
+            // Lanzar más corazones
+            crearCorazones();
+        }
+
+        // --- FUNCIÓN PARA CREAR CORAZONES ALEATORIOS ---
+        function crearCorazones() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = 'ZORRA';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Crear corazones iniciales
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = 'ZORRA';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+
+            // Eliminar corazones viejos para no saturar
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }, 300);
+
+    </script>
+</body>
+
+</html>
